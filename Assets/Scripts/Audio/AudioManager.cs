@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.Events;
+using AudioSystem;
 
 /// <summary>
 /// Centralized audio manager managing Music, SFX, and UI channels.
@@ -236,7 +237,7 @@ public class AudioManager : MonoBehaviour
     {
         if (sfxDict.TryGetValue(name, out var src) && src != null)
         {
-            var pitchRandomizer = src.GetComponent<AudioSystem.PitchRandomizer>() ?? src.GetComponent<PitchRandomizer>();
+            var pitchRandomizer = src.GetComponent<PitchRandomizer>();
             if (pitchRandomizer != null)
             {
                 pitchRandomizer.ApplyRandomPitch();
