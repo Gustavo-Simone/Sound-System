@@ -76,10 +76,26 @@ public class AudioManager : MonoBehaviour
     }
 
     /// <summary>
+    /// Explicitly assigns the root transforms for Music, SFX, and UI channels and refreshes cached sources.
+    /// </summary>
+    public void SetRoots(Transform music, Transform sfx, Transform ui)
+    {
+        musicRoot = music;
+        sfxRoot = sfx;
+        uiRoot = ui;
+        InitializeSources();
+    }
+
+    /// <summary>
     /// Refreshes and caches all child AudioSources under Music, SFX, and UI root transforms.
+    /// Auto-resolves child transforms named "Music", "SFX", and "UI" if not explicitly set.
     /// </summary>
     public void InitializeSources()
     {
+        if (musicRoot == null) musicRoot = transform.Find("Music");
+        if (sfxRoot == null) sfxRoot = transform.Find("SFX");
+        if (uiRoot == null) uiRoot = transform.Find("UI");
+
         CacheSources(musicRoot, musicDict);
         CacheSources(sfxRoot, sfxDict);
         CacheSources(uiRoot, uiDict);
@@ -235,7 +251,38 @@ public class AudioManager : MonoBehaviour
     /// </summary>
     public void PlaySFX(string name)
     {
-        if (sfxDict.TryGetValue(name, out var src) && src != null)
+        if (string.IsNullOrEmpty(name)) return;
+
+        if (!sfxDict.TryGetValue(name, out var src) || src == null)
+        {
+            // Auto-fallback 1: Check sfxRoot
+            if (sfxRoot == null) sfxRoot = transform.Find("SFX");
+            if (sfxRoot != null)
+            {
+                Transform child = sfxRoot.Find(name);
+                if (child != null)
+                {
+                    src = child.GetComponent<PitchRandomizer>() != null ? child.GetComponent<AudioSource>() : child.GetComponent<AudioSource>();
+                    if (src != null) sfxDict[name] = src;
+                }
+            }
+
+            // Auto-fallback 2: Search any child in this AudioManager hierarchy
+            if (src == null)
+            {
+                foreach (var audioSource in GetComponentsInChildren<AudioSource>(true))
+                {
+                    if (string.Equals(audioSource.gameObject.name, name, StringComparison.OrdinalIgnoreCase))
+                    {
+                        src = audioSource;
+                        sfxDict[name] = src;
+                        break;
+                    }
+                }
+            }
+        }
+
+        if (src != null)
         {
             var pitchRandomizer = src.GetComponent<PitchRandomizer>();
             if (pitchRandomizer != null)
