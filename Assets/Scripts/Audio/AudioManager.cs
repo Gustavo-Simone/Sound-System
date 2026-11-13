@@ -143,8 +143,47 @@ public class AudioManager : MonoBehaviour
 
     public void PlayMusic(string name, bool loop = false, Action onEndCallback = null)
     {
-        if (musicDict.TryGetValue(name, out var src) && src != null)
+        if (string.IsNullOrEmpty(name)) return;
+
+        if (!musicDict.TryGetValue(name, out var src) || src == null)
         {
+            // Auto-fallback 1: Check musicRoot
+            if (musicRoot == null) musicRoot = transform.Find("Music");
+            if (musicRoot != null)
+            {
+                Transform child = musicRoot.Find(name);
+                if (child != null)
+                {
+                    src = child.GetComponent<AudioSource>();
+                    if (src != null) musicDict[name] = src;
+                }
+            }
+
+            // Auto-fallback 2: Search any child under musicRoot or this transform by name or clip name
+            if (src == null)
+            {
+                var searchRoot = musicRoot != null ? musicRoot : transform;
+                foreach (var audioSource in searchRoot.GetComponentsInChildren<AudioSource>(true))
+                {
+                    if (string.Equals(audioSource.gameObject.name, name, StringComparison.OrdinalIgnoreCase) ||
+                        (audioSource.clip != null && string.Equals(audioSource.clip.name, name, StringComparison.OrdinalIgnoreCase)))
+                    {
+                        src = audioSource;
+                        musicDict[name] = src;
+                        break;
+                    }
+                }
+            }
+        }
+
+        if (src != null)
+        {
+            if (currentMusicSource == src && src.isPlaying)
+            {
+                src.loop = loop;
+                return;
+            }
+
             StopAllMusic();
             src.loop = loop;
             currentMusicSource = src;
