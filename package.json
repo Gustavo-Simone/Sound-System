@@ -15,5 +15,12 @@
     "audiomixer",
     "sfx",
     "solid"
+  ],
+  "samples": [
+    {
+      "displayName": "Audio System Demo UI",
+      "description": "Interactive demo panel showcasing multi-channel routing, AudioMixer dB conversion, and PitchRandomizer variation.",
+      "path": "Samples~/AudioDemo"
+    }
   ]
 }

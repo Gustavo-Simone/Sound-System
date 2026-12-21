@@ -10,6 +10,15 @@ A high-performance, modular audio architecture for Unity engineered with **SOLID
 
 Originally battle-tested in *Jetlancer Survival* and adapted for real-time physics simulation in *Space Pool*.
 
+<p align="center">
+  <img src="Docs/Images/audio-system-demo.gif" alt="Unity Sound System live mixer and PitchRandomizer demo" width="760">
+  <br/><em>Real-time AudioMixer logarithmic dB bus scaling, PlaySFXRandom, and PitchRandomizer modulation.</em>
+</p>
+
+| AudioMixer Buses (Logarithmic dB) | PitchRandomizer & Event Stream |
+| :---: | :---: |
+| ![AudioMixer Demo](Docs/Images/audio-mixer-demo.png) | ![Pitch Randomizer](Docs/Images/pitch-randomizer.png) |
+
 ---
 
 ## 🛠 What It Does & How It Works
