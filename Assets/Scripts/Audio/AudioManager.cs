@@ -301,7 +301,7 @@ public class AudioManager : MonoBehaviour
                 Transform child = sfxRoot.Find(name);
                 if (child != null)
                 {
-                    src = child.GetComponent<PitchRandomizer>() != null ? child.GetComponent<AudioSource>() : child.GetComponent<AudioSource>();
+                    src = child.GetComponent<AudioSource>();
                     if (src != null) sfxDict[name] = src;
                 }
             }

@@ -117,6 +117,21 @@ AudioManager.Instance.ResumeEverything();
 
 ---
 
+## 📦 Installation
+
+### Option 1: Unity Package Manager (Git URL)
+1. Open **Window > Package Manager** in Unity.
+2. Click **+** -> **Add package from git URL...**
+3. Enter:
+   ```text
+   https://github.com/Gustavo-Simone/Sound-System.git
+   ```
+
+### Option 2: Direct Copy
+Copy `Assets/Scripts/Audio/` and `Assets/Audio/MainAudioMixer.mixer` into your Unity project's `Assets/` folder.
+
+---
+
 ## 🎮 Production Showcase
 
 This audio system powers the acoustic landscape of multiple titles:

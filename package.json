@@ -1,0 +1,19 @@
+{
+  "name": "com.gustavosimone.soundsystem",
+  "version": "1.0.0",
+  "displayName": "Unity Sound System",
+  "description": "Modular Unity audio architecture with AudioMixer bus routing (Music, SFX, UI), logarithmic dB conversion, PitchRandomizer acoustic variation, PlayerPrefs persistence, and Inspector-ready AudioPlayer triggers.",
+  "unity": "2022.3",
+  "author": {
+    "name": "Gustavo Simone",
+    "url": "https://github.com/Gustavo-Simone"
+  },
+  "keywords": [
+    "unity",
+    "audio",
+    "sound",
+    "audiomixer",
+    "sfx",
+    "solid"
+  ]
+}
